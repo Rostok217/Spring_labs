@@ -1,0 +1,440 @@
+[
+  {
+    "label": "Initial groups",
+    "method": "GET",
+    "path": "/api/groups",
+    "body": null,
+    "status": 200,
+    "result": {
+      "content": [
+        {
+          "id": 1,
+          "name": "ІА-43"
+        },
+        {
+          "id": 2,
+          "name": "ІМ-44"
+        },
+        {
+          "id": 3,
+          "name": "ІС-41"
+        }
+      ],
+      "page": 0,
+      "size": 10,
+      "totalElements": 3,
+      "totalPages": 1
+    }
+  },
+  {
+    "label": "Initial students",
+    "method": "GET",
+    "path": "/api/students",
+    "body": null,
+    "status": 200,
+    "result": {
+      "content": [
+        {
+          "id": 1,
+          "firstName": "Ростислав",
+          "lastName": "Плисюк",
+          "groupId": 1
+        },
+        {
+          "id": 2,
+          "firstName": "Дарія",
+          "lastName": "Тетерук",
+          "groupId": 2
+        },
+        {
+          "id": 3,
+          "firstName": "Анна",
+          "lastName": "Стяглюк",
+          "groupId": 3
+        }
+      ],
+      "page": 0,
+      "size": 10,
+      "totalElements": 3,
+      "totalPages": 1
+    }
+  },
+  {
+    "label": "Group criteria",
+    "method": "GET",
+    "path": "/api/groups?name=ІС",
+    "body": null,
+    "status": 200,
+    "result": {
+      "content": [
+        {
+          "id": 3,
+          "name": "ІС-41"
+        }
+      ],
+      "page": 0,
+      "size": 10,
+      "totalElements": 1,
+      "totalPages": 1
+    }
+  },
+  {
+    "label": "Surname criteria",
+    "method": "GET",
+    "path": "/api/students?lastName=Стяглюк",
+    "body": null,
+    "status": 200,
+    "result": {
+      "content": [
+        {
+          "id": 3,
+          "firstName": "Анна",
+          "lastName": "Стяглюк",
+          "groupId": 3
+        }
+      ],
+      "page": 0,
+      "size": 10,
+      "totalElements": 1,
+      "totalPages": 1
+    }
+  },
+  {
+    "label": "Group criteria students",
+    "method": "GET",
+    "path": "/api/students?groupId=3",
+    "body": null,
+    "status": 200,
+    "result": {
+      "content": [
+        {
+          "id": 3,
+          "firstName": "Анна",
+          "lastName": "Стяглюк",
+          "groupId": 3
+        }
+      ],
+      "page": 0,
+      "size": 10,
+      "totalElements": 1,
+      "totalPages": 1
+    }
+  },
+  {
+    "label": "Create group",
+    "method": "POST",
+    "path": "/api/groups",
+    "body": {
+      "name": "ТЕСТ-55"
+    },
+    "status": 201,
+    "result": {
+      "id": 4,
+      "name": "ТЕСТ-55"
+    }
+  },
+  {
+    "label": "Read group",
+    "method": "GET",
+    "path": "/api/groups/4",
+    "body": null,
+    "status": 200,
+    "result": {
+      "id": 4,
+      "name": "ТЕСТ-55"
+    }
+  },
+  {
+    "label": "Update group",
+    "method": "PUT",
+    "path": "/api/groups/4",
+    "body": {
+      "name": "ТЕСТ-56"
+    },
+    "status": 200,
+    "result": {
+      "id": 4,
+      "name": "ТЕСТ-56"
+    }
+  },
+  {
+    "label": "Create student",
+    "method": "POST",
+    "path": "/api/students",
+    "body": {
+      "firstName": "Іван",
+      "lastName": "Тестовий",
+      "groupId": 4
+    },
+    "status": 201,
+    "result": {
+      "id": 4,
+      "firstName": "Іван",
+      "lastName": "Тестовий",
+      "groupId": 4
+    }
+  },
+  {
+    "label": "Read student",
+    "method": "GET",
+    "path": "/api/students/4",
+    "body": null,
+    "status": 200,
+    "result": {
+      "id": 4,
+      "firstName": "Іван",
+      "lastName": "Тестовий",
+      "groupId": 4
+    }
+  },
+  {
+    "label": "Update student",
+    "method": "PUT",
+    "path": "/api/students/4",
+    "body": {
+      "firstName": "Іван",
+      "lastName": "Змінений",
+      "groupId": 4
+    },
+    "status": 200,
+    "result": {
+      "id": 4,
+      "firstName": "Іван",
+      "lastName": "Змінений",
+      "groupId": 4
+    }
+  },
+  {
+    "label": "Merge patch",
+    "method": "PATCH",
+    "path": "/api/students/4",
+    "body": {
+      "lastName": "Патч"
+    },
+    "status": 200,
+    "result": {
+      "id": 4,
+      "firstName": "Іван",
+      "lastName": "Патч",
+      "groupId": 4
+    }
+  },
+  {
+    "label": "JSON patch",
+    "method": "PATCH",
+    "path": "/api/students/4",
+    "body": [
+      {
+        "op": "replace",
+        "path": "/lastName",
+        "value": "Патч2"
+      }
+    ],
+    "status": 200,
+    "result": {
+      "id": 4,
+      "firstName": "Іван",
+      "lastName": "Патч2",
+      "groupId": 4
+    }
+  },
+  {
+    "label": "Delete student",
+    "method": "DELETE",
+    "path": "/api/students/4",
+    "body": null,
+    "status": 204,
+    "result": ""
+  },
+  {
+    "label": "Missing student",
+    "method": "GET",
+    "path": "/api/students/4",
+    "body": null,
+    "status": 404,
+    "result": {
+      "timestamp": "2026-12-05T20:45:06.793483191Z",
+      "status": 404,
+      "error": "Not Found",
+      "message": "Студента не знайдено",
+      "path": "/api/students/4"
+    }
+  },
+  {
+    "label": "Delete group",
+    "method": "DELETE",
+    "path": "/api/groups/4",
+    "body": null,
+    "status": 204,
+    "result": ""
+  },
+  {
+    "label": "Missing group",
+    "method": "GET",
+    "path": "/api/groups/4",
+    "body": null,
+    "status": 404,
+    "result": {
+      "timestamp": "2026-12-05T20:45:06.806748514Z",
+      "status": 404,
+      "error": "Not Found",
+      "message": "Групу не знайдено",
+      "path": "/api/groups/4"
+    }
+  },
+  {
+    "label": "Commit batch",
+    "method": "POST",
+    "path": "/api/students/batch",
+    "body": [
+      {
+        "firstName": "Олена",
+        "lastName": "CommitDemo",
+        "groupId": 1
+      },
+      {
+        "firstName": "Ігор",
+        "lastName": "CommitDemo",
+        "groupId": 2
+      }
+    ],
+    "status": 201,
+    "result": [
+      {
+        "id": 5,
+        "firstName": "Олена",
+        "lastName": "CommitDemo",
+        "groupId": 1
+      },
+      {
+        "id": 6,
+        "firstName": "Ігор",
+        "lastName": "CommitDemo",
+        "groupId": 2
+      }
+    ]
+  },
+  {
+    "label": "Verify commit",
+    "method": "GET",
+    "path": "/api/students?lastName=CommitDemo",
+    "body": null,
+    "status": 200,
+    "result": {
+      "content": [
+        {
+          "id": 5,
+          "firstName": "Олена",
+          "lastName": "CommitDemo",
+          "groupId": 1
+        },
+        {
+          "id": 6,
+          "firstName": "Ігор",
+          "lastName": "CommitDemo",
+          "groupId": 2
+        }
+      ],
+      "page": 0,
+      "size": 10,
+      "totalElements": 2,
+      "totalPages": 1
+    }
+  },
+  {
+    "label": "Rollback batch",
+    "method": "POST",
+    "path": "/api/students/batch",
+    "body": [
+      {
+        "firstName": "Олена",
+        "lastName": "RollbackDemo",
+        "groupId": 1
+      },
+      {
+        "firstName": "Ігор",
+        "lastName": "RollbackDemo",
+        "groupId": 999999
+      }
+    ],
+    "status": 404,
+    "result": {
+      "timestamp": "2026-12-05T20:45:06.840204765Z",
+      "status": 404,
+      "error": "Not Found",
+      "message": "Навчальну групу не знайдено",
+      "path": "/api/students/batch"
+    }
+  },
+  {
+    "label": "Verify rollback",
+    "method": "GET",
+    "path": "/api/students?lastName=RollbackDemo",
+    "body": null,
+    "status": 200,
+    "result": {
+      "content": [],
+      "page": 0,
+      "size": 10,
+      "totalElements": 0,
+      "totalPages": 0
+    }
+  },
+  {
+    "label": "Pagination",
+    "method": "GET",
+    "path": "/api/students?page=1&size=2",
+    "body": null,
+    "status": 200,
+    "result": {
+      "content": [
+        {
+          "id": 3,
+          "firstName": "Анна",
+          "lastName": "Стяглюк",
+          "groupId": 3
+        },
+        {
+          "id": 5,
+          "firstName": "Олена",
+          "lastName": "CommitDemo",
+          "groupId": 1
+        }
+      ],
+      "page": 1,
+      "size": 2,
+      "totalElements": 5,
+      "totalPages": 3
+    }
+  },
+  {
+    "label": "Invalid page",
+    "method": "GET",
+    "path": "/api/students?page=-1",
+    "body": null,
+    "status": 400,
+    "result": {
+      "timestamp": "2026-12-05T20:45:06.849106117Z",
+      "status": 400,
+      "error": "Bad Request",
+      "message": "page >= 0; size від 1 до 100",
+      "path": "/api/students"
+    }
+  },
+  {
+    "label": "Duplicate group",
+    "method": "POST",
+    "path": "/api/groups",
+    "body": {
+      "name": "ІА-43"
+    },
+    "status": 409,
+    "result": {
+      "timestamp": "2026-12-05T20:45:06.862700559Z",
+      "status": 409,
+      "error": "Conflict",
+      "message": "Порушення обмежень бази даних",
+      "path": "/api/groups"
+    }
+  }
+]

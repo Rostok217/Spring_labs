@@ -1,0 +1,12 @@
+{
+ "version": "0.2.0",
+ "configurations": [
+  {
+   "type": "java",
+   "name": "Run Spring Lab 5",
+   "request": "launch",
+   "mainClass": "com.example.spring2.Spring2Application",
+   "cwd": "${workspaceFolder}"
+  }
+ ]
+}
